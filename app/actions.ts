@@ -1,11 +1,11 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { adresseSite } from '@/lib/site';
 import { clientPublic, clientSession, configure } from '@/lib/supabase';
 
 export type Etat = { erreur?: string; ok?: string } | null;
 const texte = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
-const site = () => process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export type NouvelleDemande = { nom: string; telephone: string; commune: string; travaux: string[]; surface: string; debut: string; message: string; piege: string };
 
@@ -31,14 +31,14 @@ export async function inscrire(_: Etat, f: FormData): Promise<Etat> {
   if (!configure) return { erreur: "La base de données n'est pas encore reliée à l'application." };
   const mdp = String(f.get('mdp') ?? '');
   if (mdp.length < 10) return { erreur: 'Choisissez un mot de passe d\'au moins 10 caractères.' };
-  const { error } = await (await clientSession()).auth.signUp({ email: texte(f, 'email'), password: mdp, options: { emailRedirectTo: `${site()}/auth/retour` } });
+  const { error } = await (await clientSession()).auth.signUp({ email: texte(f, 'email'), password: mdp, options: { emailRedirectTo: `${await adresseSite()}/auth/retour` } });
   if (error) return { erreur: error.code === 'weak_password' ? 'Ce mot de passe est trop facile à deviner. Choisissez-en un autre.' : "Le compte n'a pas pu être créé. Vérifiez l'adresse et réessayez." };
   return { ok: 'Ouvrez le lien reçu par e-mail, puis connectez-vous. Seules les adresses autorisées par le propriétaire donnent accès à la gestion.' };
 }
 
 export async function oublier(_: Etat, f: FormData): Promise<Etat> {
   if (!configure) return { erreur: "La base de données n'est pas encore reliée à l'application." };
-  await (await clientSession()).auth.resetPasswordForEmail(texte(f, 'email'), { redirectTo: `${site()}/auth/retour?suite=/gestion/compte` });
+  await (await clientSession()).auth.resetPasswordForEmail(texte(f, 'email'), { redirectTo: `${await adresseSite()}/auth/retour?suite=/gestion/compte` });
   return { ok: 'Si cette adresse a un compte, un lien vient de lui être envoyé. Ouvrez-le sur ce même appareil.' };
 }
 

@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Les polices du PDF sont lues sur le disque au moment de la génération.
-  outputFileTracingIncludes: { '/**': ['./assets/fonts/*.ttf'] },
   headers: async () => [
     { source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

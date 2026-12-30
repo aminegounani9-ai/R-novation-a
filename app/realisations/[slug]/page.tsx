@@ -6,7 +6,8 @@ import { urlPhoto } from '@/lib/photo';
 import { entreprisePublique, realisationsPubliees } from '@/lib/public';
 import '../../site.css';
 
-export const revalidate = 300;
+// Rendu à chaque visite : l'hébergement gratuit sur Cloudflare n'a pas de cache de pages.
+export const dynamic = 'force-dynamic';
 type P = { params: Promise<{ slug: string }> };
 const trouver = async (p: P['params']) => { const { slug } = await p; return (await realisationsPubliees()).find((r) => r.slug === slug); };
 

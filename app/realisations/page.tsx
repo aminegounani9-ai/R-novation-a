@@ -4,7 +4,8 @@ import { Galerie } from '@/components/realisations';
 import { entreprisePublique, realisationsPubliees } from '@/lib/public';
 import '../site.css';
 
-export const revalidate = 300;
+// Rendu à chaque visite : l'hébergement gratuit sur Cloudflare n'a pas de cache de pages.
+export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Nos réalisations', description: 'Chantiers de rénovation réalisés : photos avant et après.' };
 
 export default async function Realisations() {

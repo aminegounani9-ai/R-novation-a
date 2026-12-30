@@ -22,6 +22,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Version Cloudflare
+        run: npx opennextjs-cloudflare build
       - name: Droits d'accès de la base
         run: supabase/tests/lancer.sh
         env: { DATABASE_URL: 'postgres://postgres@localhost:5432/postgres' }

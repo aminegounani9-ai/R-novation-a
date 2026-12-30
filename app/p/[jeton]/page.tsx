@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { totaux } from '@/lib/calcul';
 import { da, dateFr, lienWhatsApp, quantite } from '@/lib/format';
 import { montantEnLettres } from '@/lib/lettres';
+import { BoutonPdf } from '@/components/bouton-pdf';
 import { documentPartage } from '@/lib/public';
 import { TITRES } from '@/lib/types';
 import './document.css';
@@ -22,7 +23,7 @@ export default async function PageClient({ params }: { params: Promise<{ jeton: 
         <div><h1>{TITRES[d.type]}</h1><b>{d.numero}</b></div>
       </header>
       <div className="actions">
-        <a className="btn or" href={`/p/${jeton}/pdf`}>Télécharger le PDF</a>
+        <BoutonPdf partage={p} className="btn or">Télécharger le PDF</BoutonPdf>
         {tel && <a className="btn" href={lienWhatsApp(tel, `Bonjour, j'ai bien reçu ${d.type === 'devis' ? 'le devis' : 'la proforma'} ${d.numero}. `)} target="_blank" rel="noopener">Répondre sur WhatsApp</a>}
       </div>
       <dl>

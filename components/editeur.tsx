@@ -5,13 +5,14 @@ import { enregistrerDocument, type SaisieDocument, type SaisieLigne } from '@/ap
 import type { Etat } from '@/app/actions';
 import { lireNombre, marge, totaux } from '@/lib/calcul';
 import { da, dateFr, lienWhatsApp } from '@/lib/format';
-import { STATUTS, UNITES, type Client, type Doc, type Ligne, type Prestation } from '@/lib/types';
+import { STATUTS, UNITES, type Client, type Doc, type Entreprise, type Ligne, type Prestation } from '@/lib/types';
+import { BoutonPdf } from './bouton-pdf';
 
 type LigneLocale = SaisieLigne & { cle: number };
 const t = (n: number | null) => (n === null ? '' : String(n).replace('.', ','));
 
 export function Editeur({ doc, lignes, clients, prestations, site, entreprise }: {
-  doc: Doc; lignes: Ligne[]; clients: Client[]; prestations: Prestation[]; site: string; entreprise: string;
+  doc: Doc; lignes: Ligne[]; clients: Client[]; prestations: Prestation[]; site: string; entreprise: Entreprise;
 }) {
   const [d, setD] = useState<SaisieDocument>({ ...doc, remise: t(doc.remise), acompte_pct: t(doc.acompte_pct) });
   const suivante = useRef(lignes.length);
@@ -58,7 +59,7 @@ export function Editeur({ doc, lignes, clients, prestations, site, entreprise }:
   });
 
   const mot = d.type === 'devis' ? 'devis' : 'facture proforma', pret = !modifie && d.statut !== 'brouillon';
-  const message = `Bonjour ${d.client_nom}, voici votre ${mot} ${doc.numero}${d.chantier ? ` pour : ${d.chantier}` : ''}.\nTotal : ${da(tot.ttc)}, valable jusqu'au ${dateFr(d.valable_jusqu_au)}.\n${site}/p/${doc.jeton}\n${entreprise}`;
+  const message = `Bonjour ${d.client_nom}, voici votre ${mot} ${doc.numero}${d.chantier ? ` pour : ${d.chantier}` : ''}.\nTotal : ${da(tot.ttc)}, valable jusqu'au ${dateFr(d.valable_jusqu_au)}.\n${site}/p/${doc.jeton}\n${entreprise.nom}`;
   return (
     <div className="editeur">
       <div className="grille">
@@ -101,7 +102,7 @@ export function Editeur({ doc, lignes, clients, prestations, site, entreprise }:
       </div>
       <div className="barre-action">
         <button type="button" className="or" onClick={enregistrer} disabled={attente || !modifie}>{attente ? 'Enregistrement…' : modifie ? 'Enregistrer' : 'Enregistré'}</button>
-        {!modifie && <a className="btn" href={`/gestion/documents/${doc.id}/pdf`} target="_blank">PDF</a>}
+        {!modifie && <BoutonPdf partage={{ document: { ...doc, ...d, remise: lireNombre(d.remise) ?? 0, acompte_pct: lireNombre(d.acompte_pct) ?? 0 }, lignes: chiffres, entreprise }} />}
         {pret && <a className="btn" href={lienWhatsApp(d.client_telephone, message)} target="_blank" rel="noopener">WhatsApp</a>}
         {pret && <a className="btn" href={`/p/${doc.jeton}`} target="_blank">Page client</a>}
         <p role="status" className={etat?.erreur ? 'erreur' : 'note'}>{etat?.erreur ?? (!modifie && d.statut === 'brouillon' ? 'Passez le statut à « Envoyé » et enregistrez pour obtenir le lien du client.' : '')}</p>

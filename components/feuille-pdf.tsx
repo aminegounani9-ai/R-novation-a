@@ -1,12 +1,11 @@
-import 'server-only';
-import path from 'node:path';
-import { Document, Font, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
-import { totaux } from './calcul';
-import { da, dateFr, quantite } from './format';
-import { montantEnLettres } from './lettres';
-import { TITRES, type Partage } from './types';
+import { Document, Font, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { totaux } from '@/lib/calcul';
+import { da, dateFr, quantite } from '@/lib/format';
+import { montantEnLettres } from '@/lib/lettres';
+import { TITRES, type Partage } from '@/lib/types';
 
-const police = (f: string) => path.join(process.cwd(), 'assets/fonts', f);
+// Polices servies par le site (dossier public/polices). Le PDF est fabriqué dans le navigateur.
+const police = (f: string) => `${location.origin}/polices/${f}`;
 Font.register({ family: 'Archivo', fonts: [400, 700, 800].map((w) => ({ src: police(`archivo-latin-${w}-normal.ttf`), fontWeight: w })) });
 Font.register({ family: 'Cairo', fonts: [400, 700, 800].map((w) => ({ src: police(`cairo-arabic-${w === 400 ? 400 : 700}-normal.ttf`), fontWeight: w })) });
 Font.registerHyphenationCallback((mot) => [mot]);
@@ -34,7 +33,7 @@ const s = StyleSheet.create({
 });
 const joindre = (...x: (string | false)[]) => x.filter(Boolean).join('   ');
 
-function Feuille({ document: d, lignes, entreprise: e }: Partage) {
+export function Feuille({ document: d, lignes, entreprise: e }: Partage) {
   const t = totaux(d, lignes), taxe = d.tva_pct > 0;
   const ids = joindre(e.rc && `RC ${e.rc}`, e.nif && `NIF ${e.nif}`, e.nis && `NIS ${e.nis}`, e.ai && `AI ${e.ai}`);
   return (
@@ -98,16 +97,4 @@ function Feuille({ document: d, lignes, entreprise: e }: Partage) {
       </Page>
     </Document>
   );
-}
-
-/** Réponse HTTP contenant le PDF, partagée par l'espace de gestion et le lien client. */
-export async function reponsePdf(p: Partage) {
-  const nom = `${p.document.numero} ${p.document.client_nom}`.trim();
-  const ascii = nom.normalize('NFD').replace(/[^\w .-]/g, '');
-  return new Response(new Uint8Array(await renderToBuffer(<Feuille {...p} />)), {
-    headers: {
-      'Content-Type': 'application/pdf', 'Cache-Control': 'private, no-store',
-      'Content-Disposition': `inline; filename="${ascii}.pdf"; filename*=UTF-8''${encodeURIComponent(nom)}.pdf`,
-    },
-  });
 }

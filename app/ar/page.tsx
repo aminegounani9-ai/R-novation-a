@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Accueil } from '@/components/accueil';
 import { entreprisePublique } from '@/lib/public';
 
-export const revalidate = 300;
+// Rendu à chaque visite : l'hébergement gratuit sur Cloudflare n'a pas de cache de pages.
+export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `${(await entreprisePublique()).nom} : ترميم وتجديد الشقق`,
