@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Revenir sur une rubrique déjà ouverte est instantané pendant 30 s ; chaque enregistrement rafraîchit.
+  experimental: { staleTimes: { dynamic: 30 } },
   headers: async () => [
     { source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

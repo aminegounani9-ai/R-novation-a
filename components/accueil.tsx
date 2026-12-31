@@ -10,7 +10,7 @@ import { lienWhatsApp } from '@/lib/format';
 import '@/app/site.css';
 
 const Piece = ({ svg }: { svg: string }) => <svg viewBox="0 0 700 520" role="presentation" dangerouslySetInnerHTML={{ __html: svg }} />;
-const ICONES: NomIcone[] = ['peinture', 'plafond', 'cloison', 'electricite'];
+const ICONES: NomIcone[] = ['peinture', 'plafond', 'cloison', 'electricite', 'plomberie', 'carrelage', 'menuiserie', 'climatisation'];
 
 export async function Accueil({ langue }: { langue: Langue }) {
   const t = TEXTES[langue];

@@ -5,7 +5,7 @@ export const STATUTS_DEMANDE = { nouvelle: 'Nouvelle', contactee: 'Contactée', 
 export type StatutDemande = keyof typeof STATUTS_DEMANDE;
 export const TITRES: Record<TypeDocument, string> = { devis: 'Devis', proforma: 'Facture proforma' };
 export const UNITES = ['m²', 'ml', 'pièce', 'jour', 'forfait'];
-export const TRAVAUX = ['Peinture', 'Faux plafond BA13', 'Cloison BA13', 'Électricité', 'Rénovation complète'];
+export const TRAVAUX = ['Peinture', 'Faux plafond BA13', 'Cloison BA13', 'Électricité', 'Plomberie', 'Carrelage', 'Menuiserie', 'Climatisation', 'Rénovation complète'];
 
 export type Entreprise = {
   nom: string; activite: string; adresse: string; ville: string; telephone: string; whatsapp: string; email: string;

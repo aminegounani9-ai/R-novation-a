@@ -19,6 +19,10 @@ const D = {
   plafond: 'M3 5h18M5 5v3h14V5M8 12h.01M12 12h.01M16 12h.01M8 12l-1.5 3M12 12v3.5M16 12l1.5 3',
   cloison: 'M4 4h16v16H4zM12 4v16M4 12h8M15 9h2M15 13h2',
   electricite: 'M13 3 5 14h6l-1 7 8-11h-6z',
+  plomberie: 'M4 8h6v4h4a3 3 0 0 1 3 3v1M7 8V5M4 5h6M17 19.5a1.5 1.5 0 1 0 3 0c0-1-1.5-3-1.5-3s-1.5 2-1.5 3Z',
+  carrelage: 'M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16',
+  menuiserie: 'M6 21V3h12v18M3 21h18M14 12h.01',
+  climatisation: 'M3 5h18v7H3zM6 9h12M8 15c0 1.5-1 2-1 3.5M12 15v4M16 15c0 1.5 1 2 1 3.5',
   telephone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
   fleche: 'M9 6l6 6-6 6',
 } as const;

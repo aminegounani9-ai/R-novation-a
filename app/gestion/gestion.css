@@ -101,3 +101,7 @@ dialog{border:0;border-radius:var(--r-grand);padding:24px;max-width:420px;width:
   .barre-action{bottom:calc(80px + env(safe-area-inset-bottom));gap:6px;padding:8px}.barre-action>:is(button,.btn){padding-inline:12px;font-size:14px;min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){.ic path,.ic svg,.ic b{animation:none!important}}
+/* Squelette de chargement */
+.squelette{display:grid;gap:14px}.squelette span{display:block;border-radius:var(--r);background:linear-gradient(90deg,#e6eaf3 25%,#f3f5fa 50%,#e6eaf3 75%) 0 0/200% 100%;animation:reflet 1.1s linear infinite}
+.s-titre{height:40px;width:55%}.s-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.s-tuiles span{height:92px}.s-bloc{height:64px}
+@keyframes reflet{to{background-position:-200% 0}}

@@ -2,8 +2,8 @@ export type Langue = "fr" | "ar";
 
 export const TEXTES = {
   "fr": {
-    "titre": "Votre appartement rénové, du plafond aux prises",
-    "sousTitre": "Peinture, BA13 et électricité par une équipe d'artisans qualifiés. Vous recevez un devis écrit avant le début des travaux.",
+    "titre": "Votre appartement rénové, du sol au plafond",
+    "sousTitre": "Peinture, BA13, électricité, plomberie, carrelage et plus, par une équipe d'artisans qualifiés. Vous recevez un devis écrit avant le début des travaux.",
     "appel": "Demander un devis",
     "avant": "Avant",
     "apres": "Après",
@@ -26,6 +26,22 @@ export const TEXTES = {
       [
         "Électricité",
         "Prises, interrupteurs, spots et tableau, posés par un électricien."
+      ],
+      [
+        "Plomberie et sanitaires",
+        "Fuites, tuyauterie, robinets, WC, lavabo, douche et chauffe-eau."
+      ],
+      [
+        "Carrelage et faïence",
+        "Sol, murs de cuisine et salle de bain, plinthes et joints."
+      ],
+      [
+        "Menuiserie et cuisine",
+        "Portes, placards, cuisine équipée et petites réparations."
+      ],
+      [
+        "Climatisation et chauffage",
+        "Pose et entretien de climatiseurs, radiateurs et chaudières."
       ]
     ],
     "etapesTitre": "De la photo à la remise des clés",
@@ -55,6 +71,10 @@ export const TEXTES = {
       "Faux plafond BA13",
       "Cloison BA13",
       "Électricité",
+      "Plomberie",
+      "Carrelage",
+      "Menuiserie",
+      "Climatisation",
       "Rénovation complète"
     ],
     "qNom": "Votre nom",
@@ -107,8 +127,8 @@ export const TEXTES = {
     "autre": "العربية"
   },
   "ar": {
-    "titre": "شقتك مجددة من السقف إلى المقابس",
-    "sousTitre": "دهان وBA13 وكهرباء على يد فريق حرفيين مؤهلين. تستلم تقديرا مكتوبا قبل بدء الأشغال.",
+    "titre": "شقتك مجددة من الأرضية إلى السقف",
+    "sousTitre": "دهان وBA13 وكهرباء وترصيص وبلاط وغيرها، على يد فريق حرفيين مؤهلين. تستلم تقديرا مكتوبا قبل بدء الأشغال.",
     "appel": "اطلب تقدير السعر",
     "avant": "قبل",
     "apres": "بعد",
@@ -131,6 +151,22 @@ export const TEXTES = {
       [
         "الكهرباء",
         "مقابس وقواطع وسبوت ولوحة كهربائية، يركبها كهربائي."
+      ],
+      [
+        "الترصيص والصحي",
+        "التسربات والأنابيب والحنفيات والمرحاض والمغسلة والدوش وسخان الماء."
+      ],
+      [
+        "البلاط والفايونس",
+        "الأرضيات وجدران المطبخ والحمام والحواف والفواصل."
+      ],
+      [
+        "النجارة والمطبخ",
+        "الأبواب والخزائن والمطبخ المجهز والإصلاحات الصغيرة."
+      ],
+      [
+        "التكييف والتدفئة",
+        "تركيب وصيانة المكيفات والمدافئ والسخانات."
       ]
     ],
     "etapesTitre": "من الصورة إلى تسليم المفاتيح",
@@ -160,6 +196,10 @@ export const TEXTES = {
       "سقف BA13",
       "جدار BA13",
       "كهرباء",
+      "ترصيص",
+      "بلاط",
+      "نجارة",
+      "تكييف",
       "تجديد كامل"
     ],
     "qNom": "الاسم",
