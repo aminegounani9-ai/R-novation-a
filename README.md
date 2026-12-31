@@ -13,7 +13,7 @@ Vos coûts et votre marge ne sont jamais envoyés au client.
 
 ## Mise en service
 
-1. **Base de données.** Dans un projet Supabase, exécutez dans l'ordre les fichiers de `supabase/migrations` (SQL Editor).
+1. **Base de données.** Dans un projet Supabase, exécutez dans l'ordre les fichiers de `supabase/migrations` (SQL Editor). Pour une base déjà installée, exécutez seulement les nouveaux fichiers (par exemple `20261231090000_utilisateurs.sql` pour la gestion des utilisateurs).
 2. **Accès.** Dans l'éditeur SQL de Supabase, autorisez votre adresse, en minuscules, **avant** de créer votre compte :
    ```sql
    insert into private.acces (email, role) values ('vous@exemple.com', 'admin');
