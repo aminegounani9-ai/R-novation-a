@@ -15,6 +15,7 @@ const arabe = localFont({ variable: '--arabe', display: 'swap', preload: false, 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: "Rénovation d'appartements",
+  appleWebApp: { capable: true, title: 'Rénovation', statusBarStyle: 'default' },
 };
 export const viewport: Viewport = { themeColor: '#1b3fd6' };
 
