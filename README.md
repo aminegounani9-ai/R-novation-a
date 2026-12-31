@@ -16,9 +16,9 @@ Vos coûts et votre marge ne sont jamais envoyés au client.
 1. **Base de données.** Dans un projet Supabase, exécutez dans l'ordre les fichiers de `supabase/migrations` (SQL Editor).
 2. **Accès.** Dans l'éditeur SQL de Supabase, autorisez votre adresse, en minuscules, **avant** de créer votre compte :
    ```sql
-   insert into private.acces values ('vous@exemple.com');
+   insert into private.acces (email, role) values ('vous@exemple.com', 'admin');
    ```
-   Les autres personnes peuvent créer un compte, mais elles ne voient aucune donnée.
+   Ensuite, le propriétaire ajoute ou retire les autres utilisateurs depuis l'application (*Plus*, *Utilisateurs*). Une personne non autorisée peut créer un compte, mais elle ne voit aucune donnée.
 3. **Variables.** `.env.production` contient l'adresse et la clé publique du projet Supabase. Pour un autre projet, remplacez-les. En local, copiez `.env.example` vers `.env.local`.
 4. **Hébergement sur Cloudflare Workers** (le forfait gratuit autorise l'usage commercial). Dans Cloudflare : *Workers & Pages*, *Create*, *Import a repository*, choisissez ce dépôt, puis :
    - Build command : `npx opennextjs-cloudflare build`

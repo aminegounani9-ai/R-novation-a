@@ -1,8 +1,8 @@
 \set ON_ERROR_STOP on
 insert into private.acces values ('patron@exemple.dz');
-insert into auth.users values ('00000000-0000-0000-0000-000000000001', 'Patron@exemple.dz', now()),
-  ('00000000-0000-0000-0000-000000000002', 'intrus@exemple.dz', now()),
-  ('00000000-0000-0000-0000-000000000003', 'patron@exemple.dz', null);
+insert into auth.users values ('00000000-0000-0000-0000-000000000001', 'Patron@exemple.dz', now(), null),
+  ('00000000-0000-0000-0000-000000000002', 'intrus@exemple.dz', now(), null),
+  ('00000000-0000-0000-0000-000000000003', 'patron@exemple.dz', null, null);
 create function pg_temp.refuse(q text) returns void language plpgsql as $$
 declare ok boolean := false; begin
   begin execute q; exception when insufficient_privilege or check_violation then ok := true; end;

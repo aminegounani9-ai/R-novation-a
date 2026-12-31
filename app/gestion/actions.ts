@@ -208,3 +208,22 @@ export async function supprimerPhoto(id: string) {
   revalidatePath('/', 'layout');
 }
 
+
+const MESSAGES_ACCES: Record<string, string> = { '42501': 'Seul le propriétaire gère les utilisateurs.', '23514': '' };
+
+export async function ajouterUtilisateur(_: Etat, f: FormData): Promise<Etat> {
+  const { db } = await membre();
+  const email = texte(f, 'email').toLowerCase(), role = texte(f, 'role') === 'admin' ? 'admin' : 'membre';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { erreur: "Écrivez une adresse e-mail valide." };
+  const { error } = await db.rpc('ajouter_utilisateur', { p_email: email, p_nom: texte(f, 'nom'), p_role: role });
+  if (error) return error.code && error.code in MESSAGES_ACCES ? { erreur: MESSAGES_ACCES[error.code] || error.message } : journal(error);
+  revalidatePath('/gestion/utilisateurs');
+  return { ok: `Accès ouvert pour ${email}` };
+}
+
+export async function retirerUtilisateur(email: string) {
+  const { db } = await membre();
+  const { error } = await db.rpc('retirer_utilisateur', { p_email: email });
+  if (error) throw new Error(error.message);
+  revalidatePath('/gestion/utilisateurs');
+}

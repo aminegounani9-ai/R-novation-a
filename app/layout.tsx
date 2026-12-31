@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 
-const latin = localFont({ variable: '--latin', display: 'swap', src: [
-  { path: './fonts/archivo-latin-400-normal.woff2', weight: '400' },
-  { path: './fonts/archivo-latin-600-normal.woff2', weight: '600' },
-  { path: './fonts/archivo-latin-800-normal.woff2', weight: '800' },
-] });
+// Archivo variable : graisse et largeur réglables (titres en version large).
+const latin = localFont({ variable: '--latin', display: 'swap', src: [{ path: './fonts/archivo-latin-variable.woff2', weight: '100 900', style: 'normal' }] });
 const arabe = localFont({ variable: '--arabe', display: 'swap', preload: false, src: [
   { path: './fonts/cairo-arabic-400-normal.woff2', weight: '400' },
   { path: './fonts/cairo-arabic-700-normal.woff2', weight: '700' },
@@ -17,7 +14,7 @@ export const metadata: Metadata = {
   title: "Rénovation d'appartements",
   appleWebApp: { capable: true, title: 'Rénovation', statusBarStyle: 'default' },
 };
-export const viewport: Viewport = { themeColor: '#1b3fd6' };
+export const viewport: Viewport = { themeColor: '#0f1b3d' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="fr" className={`${latin.variable} ${arabe.variable}`}><body>{children}</body></html>;
