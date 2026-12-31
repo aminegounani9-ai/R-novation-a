@@ -22,7 +22,7 @@ export default async function TableauDeBord() {
     <>
       <div className="titre"><h1>Accueil</h1><form action={nouveauDocument} className="rang"><button className="or" name="type" value="devis">Nouveau devis</button><button name="type" value="proforma">Nouvelle proforma</button></form></div>
       {entreprise.nom === 'Votre entreprise' && <p className="avis">Votre nom et vos coordonnées manquent encore sur le site et les PDF. <Link href="/gestion/entreprise">Remplir mon entreprise</Link></p>}
-      <dl className="chiffres">{chiffres.map(([a, b]) => <div key={b}><dt>{b}</dt><dd>{a}</dd></div>)}</dl>
+      <dl className="chiffres">{chiffres.map(([a, b]) => <div key={b} className={b === 'reste à encaisser' ? 'fort' : undefined}><dt>{b}</dt><dd>{a}</dd></div>)}</dl>
       {relances.length > 0 && <><h2>À relancer</h2><ListeDocuments liste={relances} /></>}
       <h2>Derniers documents</h2>
       {docs.length ? <ListeDocuments liste={docs.slice(0, 8)} /> : <p className="vide">Aucun devis pour le moment. Créez le premier avec le bouton jaune.</p>}

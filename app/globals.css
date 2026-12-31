@@ -1,15 +1,26 @@
-:root{--bleu:#1b3fd6;--encre:#111a3a;--craie:#ffd43a;--doux:#eef1fd;--filet:#c9d1f2;--gris:#4d5880;--rouge:#a3201a;color-scheme:light}
+/* Palette : plâtre, encre, outremer, ruban de masquage jaune. */
+:root{--platre:#f4f6fa;--blanc:#fff;--encre:#0f1b3d;--bleu:#2340e8;--bleu-fonce:#1a2fb0;--ruban:#ffc94d;--gris:#5d6782;--ligne:#dde3f0;--doux:#eaeefa;--rouge:#b3261e;--vert:#16794a;
+  --r-petit:8px;--r:14px;--r-grand:22px;--ombre:0 1px 2px #0f1b3d14,0 8px 24px -12px #0f1b3d33;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 var(--latin),var(--arabe),Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}a{color:inherit}img{max-width:100%;display:block}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--blanc);color:var(--encre);font:16px/1.55 var(--latin),var(--arabe),system-ui,sans-serif;font-variation-settings:'wdth' 100;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:800}
+.xl{font-variation-settings:'wdth' 125;letter-spacing:-.01em}
+a{color:inherit}img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:1px solid var(--filet);border-radius:9px;background:#fff;color:var(--encre);text-decoration:none;font-weight:600;cursor:pointer}
-.btn.or,button.or{background:var(--craie);border-color:var(--craie)}button.danger{color:var(--rouge)}button:disabled{opacity:.6;cursor:default}
-input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #8d99c9;border-radius:9px;background:#fff;font-size:16px;font-weight:400}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border:1px solid var(--ligne);border-radius:999px;background:var(--blanc);color:var(--encre);text-decoration:none;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn:hover,button:hover{border-color:var(--encre)}
+.btn.or,button.or{background:var(--ruban);border-color:var(--ruban)}.btn.or:hover,button.or:hover{background:#ffbf2b}
+.btn.bleu,button.bleu{background:var(--bleu);border-color:var(--bleu);color:#fff}.btn.bleu:hover,button.bleu:hover{background:var(--bleu-fonce)}
+button.danger{color:var(--rouge)}button:disabled{opacity:.55;cursor:default}
+.btn svg,button svg{width:20px;height:20px;flex:none}
+input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #c3cbe0;border-radius:var(--r-petit);background:var(--blanc);font-size:16px;font-weight:400;transition:border-color .15s,box-shadow .15s}
+:is(input,select,textarea):focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px #2340e833}
 textarea{resize:vertical;display:block}
-label{display:block;font-size:15px;font-weight:600}label>:is(input,select,textarea){margin-top:4px}
-:focus-visible{outline:3px solid var(--encre);outline-offset:2px;box-shadow:0 0 0 2px #fff}
-.erreur{color:var(--rouge);font-weight:600;margin:0}.ok{color:#14603a;font-weight:600;margin:0}
+label{display:block;font-size:14px;font-weight:600;color:var(--encre)}label>:is(input,select,textarea){margin-top:6px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.erreur{color:var(--rouge);font-weight:600;margin:0}.ok{color:var(--vert);font-weight:600;margin:0}
 .piege{position:absolute;left:-9999px}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Ruban de masquage : le motif de la marque, pour les étiquettes. */
+.ruban{display:inline-block;background:var(--ruban);color:var(--encre);font-weight:700;font-size:14px;padding:4px 12px;rotate:-2deg;clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,1% 96%,0 45%);box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

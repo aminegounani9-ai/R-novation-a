@@ -20,7 +20,7 @@ export default async function PageClient({ params }: { params: Promise<{ jeton: 
     <main className="doc">
       <header>
         <div><strong>{e.nom}</strong><p>{e.activite}</p><p>{[e.adresse, e.ville].filter(Boolean).join(', ')}</p><p>{e.telephone}</p></div>
-        <div><h1>{TITRES[d.type]}</h1><b>{d.numero}</b></div>
+        <div><h1>{TITRES[d.type]}</h1><span className="ruban">{d.numero}</span></div>
       </header>
       <div className="actions">
         <BoutonPdf partage={p} className="btn or">Télécharger le PDF</BoutonPdf>

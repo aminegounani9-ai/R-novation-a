@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Icone } from '@/components/icones';
 import { notFound } from 'next/navigation';
 import { AvantApres } from '@/components/avant-apres';
 import { urlPhoto } from '@/lib/photo';
@@ -24,8 +25,8 @@ export default async function PageRealisation({ params }: P) {
   const paire = avant && apres, autres = r.photos.filter((p) => !paire || (p !== avant && p !== apres));
   return (
     <div className="site">
-      <header className="b haut court"><div className="barre"><Link href="/"><b>{e.nom}</b></Link><Link className="btn or" href="/#devis">Demander un devis</Link></div><h1 dir="auto">{r.titre}</h1><p>{[r.ville, r.surface, r.duree].filter(Boolean).join(', ')}</p></header>
-      <main className="b chantier">
+      <header className="haut court"><div className="barre enveloppe"><Link href="/" className="marque"><span className="logo"><Icone nom="accueil" /></span>{e.nom}</Link><Link className="btn or" href="/#devis">Demander un devis</Link></div><div className="enveloppe"><h1 className="xl" dir="auto">{r.titre}</h1><p>{[r.ville, r.surface, r.duree].filter(Boolean).join(', ')}</p></div></header>
+      <main className="bloc enveloppe chantier">
         {paire && <AvantApres avant={<img src={urlPhoto(avant.chemin)} alt="" />} apres={<img src={urlPhoto(apres.chemin)} alt={`${r.titre}, après travaux`} />} textes={{ avant: 'Avant', apres: 'Après', comparer: 'Comparer avant et après travaux' }} />}
         {r.description && <p className="description" dir="auto">{r.description}</p>}
         {r.travaux.length > 0 && <p><b>Travaux :</b> {r.travaux.join(', ')}</p>}
