@@ -23,7 +23,7 @@ Vos coûts et votre marge ne sont jamais envoyés au client.
 4. **Hébergement sur Cloudflare Workers** (le forfait gratuit autorise l'usage commercial). Dans Cloudflare : *Workers & Pages*, *Create*, *Import a repository*, choisissez ce dépôt, puis :
    - Build command : `npx opennextjs-cloudflare build`
    - Deploy command : `npx opennextjs-cloudflare deploy`
-5. **Adresse du site.** Dans Supabase, *Authentication*, *URL Configuration* : mettez l'adresse du site (par exemple `https://renovation.votre-nom.workers.dev`) dans *Site URL*, et ajoutez `https://renovation.votre-nom.workers.dev/**` aux *Redirect URLs*.
+5. **Adresse du site.** Dans Supabase, *Authentication*, *URL Configuration* : mettez l'adresse du site (par exemple `https://r-novation-a.votre-nom.workers.dev`) dans *Site URL*, et ajoutez `https://r-novation-a.votre-nom.workers.dev/**` aux *Redirect URLs*.
 6. Ouvrez `/connexion`, choisissez « Première connexion », puis remplissez **Entreprise**.
 
 Bon à savoir :

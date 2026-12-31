@@ -1,10 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "renovation",
+  // Même nom que le projet créé dans Cloudflare à l'import du dépôt.
+  "name": "r-novation-a",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-29",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "renovation" }],
   "observability": { "enabled": true }
 }
