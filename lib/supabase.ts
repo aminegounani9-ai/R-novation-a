@@ -31,14 +31,17 @@ export const clientPublic = () => createClient(url, cle, { auth: { persistSessio
 export const membre = cache(async () => {
   if (!configure) redirect('/connexion');
   const db = await clientSession();
-  const { data } = await db.auth.getClaims();
+  // Trois lectures en même temps : un seul aller-retour vers la base au lieu de trois.
+  const [{ data }, r, { data: admin }] = await Promise.all([
+    db.auth.getClaims(),
+    db.from('entreprise').select('*').maybeSingle<Entreprise>(),
+    db.rpc('suis_admin'),
+  ]);
   if (!data?.claims) redirect('/connexion');
+  if (r.error) throw new Error(`Lecture de l'entreprise : ${r.error.message}`);
   // Les règles de la base ne montrent cette ligne qu'aux membres.
-  const { data: entreprise, error } = await db.from('entreprise').select('*').maybeSingle<Entreprise>();
-  if (error) throw new Error(`Lecture de l'entreprise : ${error.message}`);
-  if (!entreprise) redirect('/connexion?refus=1');
-  const { data: admin } = await db.rpc('suis_admin');
-  return { db, entreprise, admin: admin === true, email: String(data.claims.email ?? '').toLowerCase() };
+  if (!r.data) redirect('/connexion?refus=1');
+  return { db, entreprise: r.data, admin: admin === true, email: String(data.claims.email ?? '').toLowerCase() };
 });
 
 /** Résultat d'une requête, ou erreur visible au lieu d'une liste faussement vide. */

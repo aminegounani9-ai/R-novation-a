@@ -16,7 +16,7 @@ export function Navigation({ nouvelles, admin, nom }: { nouvelles: number; admin
   useEffect(() => { feuille.current?.close(); }, [ici]);
   const autres: Lien[] = [...AUTRES, ...(admin ? [['utilisateurs', 'Utilisateurs', 'clients'] as Lien] : [])];
   const lien = ([k, l, i]: Lien) => (
-    <Link key={k} href={`/gestion${k && `/${k}`}`} aria-current={ici === k ? 'page' : undefined} prefetch={false}>
+    <Link key={k} href={`/gestion${k && `/${k}`}`} aria-current={ici === k ? "page" : undefined}>
       <span className="ic"><Icone nom={i} />{k === 'demandes' && nouvelles > 0 && <b aria-label={`${nouvelles} nouvelles`}>{nouvelles}</b>}</span>{l}
     </Link>
   );

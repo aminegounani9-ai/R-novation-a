@@ -17,7 +17,7 @@ export function FormulaireDemande({ t, whatsapp }: { t: Textes; whatsapp: string
   function envoyer(e: React.MouseEvent) {
     if (!choix.length || !f.commune.trim()) { e.preventDefault(); setErreur(true); return; }
     // Le lien ouvre WhatsApp ; la demande est aussi gardée dans l'espace de gestion, en français.
-    void envoyerDemande({ ...f, debut: ['Dès que possible', 'Dans le mois', 'Dans 2 à 3 mois', 'Se renseigne'][Number(f.debut)], travaux: choix.map((i) => TRAVAUX[i]) }).catch(() => {});
+    void envoyerDemande({ ...f, debut: ['Dès que possible', 'Dans le mois', 'Dans 2 à 3 mois', 'Se renseigne'][Number(f.debut)], travaux: (choix.includes(TRAVAUX.length - 1) ? [TRAVAUX.length - 1] : choix).map((i) => TRAVAUX[i]) }).catch(() => {});
   }
   return (
     <form onSubmit={(e) => e.preventDefault()} noValidate>
