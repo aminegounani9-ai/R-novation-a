@@ -105,3 +105,12 @@ dialog{border:0;border-radius:var(--r-grand);padding:24px;max-width:420px;width:
 .squelette{display:grid;gap:14px}.squelette span{display:block;border-radius:var(--r);background:linear-gradient(90deg,#e6eaf3 25%,#f3f5fa 50%,#e6eaf3 75%) 0 0/200% 100%;animation:reflet 1.1s linear infinite}
 .s-titre{height:40px;width:55%}.s-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.s-tuiles span{height:92px}.s-bloc{height:64px}
 @keyframes reflet{to{background-position:-200% 0}}
+/* Mon site */
+.editeur-site{display:grid;gap:16px}
+.carte-reglage{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r-grand);padding:clamp(16px,3vw,26px)}
+.carte-reglage h2{display:flex;align-items:center;gap:10px;margin:0 0 8px}.carte-reglage h2 svg{color:var(--bleu);width:22px;height:22px}
+.carte-reglage>.note{margin-bottom:14px}.carte-reglage fieldset+fieldset{margin-top:8px}
+.trio{grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr)}
+.ligne-avis{border:1px solid var(--ligne);border-radius:var(--r);padding:14px;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--platre)}.ligne-avis>button{justify-self:start}
+.apercus{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.apercus figure{margin:0;width:200px}.apercus :is(img,video){width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--encre)}.apercus figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.apercus button{min-height:36px;padding:4px 12px}
+@media(max-width:640px){.trio,.ligne-avis{grid-template-columns:minmax(0,1fr)}}
