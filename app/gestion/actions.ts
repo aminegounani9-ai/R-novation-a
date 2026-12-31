@@ -6,6 +6,7 @@ import type { Etat } from '@/app/actions';
 import { lireNombre } from '@/lib/calcul';
 import { ajouterJours, aujourdhui, slug } from '@/lib/format';
 import { lire, membre } from '@/lib/supabase';
+import { idYoutube, normaliser, type SiteContenu } from '@/lib/site-contenu';
 import { STATUTS, STATUTS_DEMANDE, type Demande, type Doc, type Ligne, type TypeDocument } from '@/lib/types';
 
 const texte = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -226,4 +227,15 @@ export async function retirerUtilisateur(email: string) {
   const { error } = await db.rpc('retirer_utilisateur', { p_email: email });
   if (error) throw new Error(error.message);
   revalidatePath('/gestion/utilisateurs');
+}
+
+export async function enregistrerSite(contenu: SiteContenu): Promise<Etat> {
+  const { db } = await membre();
+  const c = normaliser(contenu);
+  if (c.video && !idYoutube(c.video) && !/^site\/[\w-]+\.(mp4|webm|mov)$/.test(c.video)) return { erreur: 'Le lien de la vidéo doit être un lien YouTube.' };
+  const { data, error } = await db.from('site').update({ contenu: c, modifie_le: new Date().toISOString() }).eq('id', 1).select('id');
+  if (error) return error.code === '42P01' || error.code === 'PGRST205' ? { erreur: 'La base doit d’abord être mise à jour (fichier SQL « Mon site »).' } : journal(error);
+  if (!data?.length) return { erreur: 'Enregistrement refusé. Reconnectez-vous puis réessayez.' };
+  revalidatePath('/', 'layout');
+  return { ok: 'Site mis à jour' };
 }
