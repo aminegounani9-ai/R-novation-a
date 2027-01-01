@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { enregistrerPrestation, supprimerPrestation } from '../actions';
 import { Confirmer } from '@/components/confirmer';
 import { Formulaire } from '@/components/formulaire';
-import { da } from '@/lib/format';
+import { Icone, type NomIcone } from '@/components/icones';
+import { PrixRapide } from '@/components/prix-rapide';
+import { parMetier } from '@/lib/metiers';
 import { lire, membre } from '@/lib/supabase';
 import { UNITES, type Prestation } from '@/lib/types';
 
@@ -24,10 +26,22 @@ export default async function Prestations() {
   const liste = lire<Prestation[]>(await db.from('prestations').select('*').order('cree_le').order('designation'));
   return (
     <>
-      <div className="titre"><h1>Vos prix</h1></div>
-      <p className="note">Les prix de départ sont des moyennes relevées sur Bricoram, à remplacer par les vôtres. Touchez un prix pour le modifier. Un devis déjà créé ne change pas.</p>
-      {liste.map((p) => <details className="fiche" key={p.id}><summary><b>{p.designation}</b><span>{da(p.prix)}/{p.unite}</span></summary><Formulaire action={enregistrerPrestation}><Champs p={p} /></Formulaire><Confirmer question={`Supprimer « ${p.designation} » de vos prix ?`} action={supprimerPrestation.bind(null, p.id)} /></details>)}
-      <h2>Nouvelle prestation</h2><Formulaire action={enregistrerPrestation} bouton="Ajouter" vider><Champs /></Formulaire>
+      <div className="titre"><div><h1>Vos prix</h1><p className="note">Changez un prix directement dans la case : il est enregistré tout seul. Ces prix servent au métré et aux devis. Un devis déjà créé ne change pas.</p></div><a className="btn" href="#nouvelle">+ Nouvelle prestation</a></div>
+      {parMetier(liste).map(({ metier, items }) => (
+        <section className="metier" key={metier.id}>
+          <h2><span className="metier-icone"><Icone nom={metier.icone as NomIcone} /></span>{metier.nom}<span className="compte-metier">{items.length}</span></h2>
+          <ul className="prix-liste">
+            {items.map((p) => (
+              <li key={p.id}>
+                <span className="prix-nom" dir="auto">{p.designation}</span>
+                <PrixRapide id={p.id} prix={Number(p.prix)} unite={p.unite} nom={p.designation} />
+                <details className="prix-plus"><summary>Modifier</summary><Formulaire action={enregistrerPrestation}><Champs p={p} /></Formulaire><Confirmer question={`Supprimer « ${p.designation} » de vos prix ?`} action={supprimerPrestation.bind(null, p.id)} /></details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section className="carte-reglage" id="nouvelle"><h2>Nouvelle prestation</h2><p className="note">Le métier est reconnu d&apos;après le nom (peinture, enduit, BA13, prise, WC, carrelage, climatiseur…).</p><Formulaire action={enregistrerPrestation} bouton="Ajouter" vider><Champs /></Formulaire></section>
     </>
   );
 }

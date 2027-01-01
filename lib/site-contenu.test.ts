@@ -24,3 +24,12 @@ describe('contenu du site', () => {
     expect(idYoutube('https://exemple.com')).toBeNull();
   });
 });
+
+describe('réglages du site en plus', () => {
+  it('garde questions, zones, horaires et une couleur connue', () => {
+    const c = normaliser({ questions: [{ q: 'Délai ?', r: '2 semaines' }, { q: '', r: 'x' }], zones: ' Alger ', horaires: '8h-18h', couleur: 'vert' });
+    expect(c.questions).toEqual([{ q: 'Délai ?', r: '2 semaines' }]);
+    expect([c.zones, c.horaires, c.couleur]).toEqual(['Alger', '8h-18h', 'vert']);
+    expect(normaliser({ couleur: 'rose' }).couleur).toBe('bleu');
+  });
+});

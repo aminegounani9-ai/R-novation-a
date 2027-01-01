@@ -6,7 +6,7 @@ import { Icone, type NomIcone } from './icones';
 import { Galerie } from './realisations';
 import { TEXTES, type Langue } from '@/lib/textes';
 import { contenuSite, entreprisePublique, realisationsPubliees } from '@/lib/public';
-import { urlMedia } from '@/lib/site-contenu';
+import { COULEURS, urlMedia } from '@/lib/site-contenu';
 import { VideoAccueil } from './video-accueil';
 import { lienWhatsApp } from '@/lib/format';
 import '@/app/site.css';
@@ -22,7 +22,7 @@ export async function Accueil({ langue }: { langue: Langue }) {
   const services = t.services.map((x, i) => [x, i] as const).filter(([, i]) => c.services[i]);
   const tel = e.telephone || e.whatsapp, wa = e.whatsapp || e.telephone;
   return (
-    <div className="site" lang={langue} dir={langue === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="site" lang={langue} dir={langue === 'ar' ? 'rtl' : 'ltr'} style={c.couleur !== 'bleu' ? ({ '--bleu': COULEURS[c.couleur][1] } as React.CSSProperties) : undefined}>
       <header className="haut">
         <div className="barre enveloppe">
           <Link href={langue === 'fr' ? '/' : '/ar'} className="marque"><span className="logo"><Icone nom="accueil" /></span>{e.nom}</Link>
@@ -71,16 +71,16 @@ export async function Accueil({ langue }: { langue: Langue }) {
           </section>
         )}
         <section className="bloc zone-devis" id="devis"><div className="enveloppe deux">
-          <div><h2 className="xl">{t.devisTitre}</h2><p>{t.devisTexte}</p></div>
+          <div><h2 className="xl">{t.devisTitre}</h2><p>{t.devisTexte}</p>{(c.zones || c.horaires) && <ul className="infos-pratiques" dir="auto">{c.zones && <li><b>{langue === 'fr' ? 'Zones' : 'المناطق'}</b> {c.zones}</li>}{c.horaires && <li><b>{langue === 'fr' ? 'Horaires' : 'التوقيت'}</b> {c.horaires}</li>}</ul>}</div>
           <div className="carte-form"><FormulaireDemande t={t} whatsapp={wa} /></div>
         </div></section>
         {c.sections.questions && <section className="bloc enveloppe faq">
           <h2 className="xl">{t.questionsTitre}</h2>
-          <div>{t.questions.map(([a, x]) => <details key={a}><summary>{a}</summary><p>{x}</p></details>)}</div>
+          <div>{(c.questions.length ? c.questions.map((x) => [x.q, x.r] as const) : t.questions).map(([a, x]) => <details key={a}><summary dir="auto">{a}</summary><p dir="auto">{x}</p></details>)}</div>
         </section>}
       </main>
       <footer className="pied"><div className="enveloppe">
-        <div><b className="marque"><span className="logo"><Icone nom="accueil" /></span>{e.nom}</b><p>{[e.activite, e.ville].filter(Boolean).join(', ')}</p></div>
+        <div><b className="marque"><span className="logo"><Icone nom="accueil" /></span>{e.nom}</b><p>{[e.activite, e.ville].filter(Boolean).join(', ')}</p>{c.horaires && <p dir="auto">{c.horaires}</p>}</div>
         <div className="rang">{tel && <a href={`tel:${tel.replace(/[^\d+]/g, '')}`} dir="ltr" className="btn"><Icone nom="telephone" />{tel}</a>}<Link href="/connexion" prefetch={false}>{t.gestion}</Link></div>
       </div></footer>
       <a className="btn or flottant" href="#devis">{t.appel}</a>
