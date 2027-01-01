@@ -145,3 +145,36 @@ dialog{border:0;border-radius:var(--r-grand);padding:24px;max-width:420px;width:
 @media(max-width:640px){.mesures{grid-template-columns:repeat(3,minmax(0,1fr))}.mesures .large{grid-column:1/-1}.surfaces{grid-template-columns:repeat(2,minmax(0,1fr))}.ouverture{grid-template-columns:repeat(2,minmax(0,1fr))}.ouverture>button{grid-column:1/-1}.travail-champs{grid-template-columns:repeat(2,minmax(0,1fr))}.travail-champs>label:first-child{grid-column:1/-1}}
 /* Impression : seulement le plan, sur une page paysage */
 @media print{@page{size:A4 landscape;margin:10mm}body *{visibility:hidden}.plan-cadre,.plan-cadre *{visibility:visible}.plan-cadre{position:fixed;inset:0;border:0;overflow:visible}.plan{min-width:0;width:100%;height:auto}}
+/* Métré simplifié */
+.etapes-metre{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0}
+.etapes-metre li{counter-increment:e;display:flex;gap:10px;align-items:flex-start;background:var(--doux);border-radius:var(--r);padding:12px;font-size:14px;color:var(--gris)}
+.etapes-metre li::before{content:counter(e);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bleu);color:#fff;font-weight:800;font-size:14px}
+.etapes-metre b{color:var(--encre)}
+.calcul{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);gap:8px;align-items:end}
+.signe{font-size:22px;font-weight:800;color:var(--gris);padding-bottom:12px}
+.resultat{display:flex;align-items:center;justify-content:flex-end;min-height:48px;padding:0 12px;border-radius:12px;background:var(--encre);color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.remplir{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px;color:var(--gris)}.remplir .puce{min-height:34px;padding:4px 10px;font-size:13px}
+.travail-tete .lien-danger{margin:0}
+.ajout-travail{margin-top:4px}.ajout-travail select{border-color:var(--bleu);border-width:2px}
+.dimensions{margin-top:18px;border:1px solid var(--ligne);border-radius:var(--r);padding:0 14px}
+.dimensions>summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;gap:6px;align-items:center}.dimensions>summary::-webkit-details-marker{display:none}
+.dimensions>summary::before{content:'+';display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--doux);color:var(--bleu);font-weight:800}.dimensions[open]>summary::before{content:'−'}
+.dimensions>summary span{font-weight:400;color:var(--gris)}.dimensions[open]{padding-bottom:14px}
+.recap{list-style:none;margin:0 0 12px;padding:0}.recap li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--ligne);font-variant-numeric:tabular-nums}
+.vues{display:inline-flex;gap:4px;background:var(--doux);border-radius:999px;padding:4px;margin-bottom:12px}
+.vues button{border:0;min-height:40px;border-radius:999px;background:none;font-weight:600;padding:6px 16px}.vues button[aria-selected=true]{background:var(--blanc);color:var(--bleu);box-shadow:var(--ombre)}
+/* Vos prix par métier */
+.metier{margin-bottom:22px}
+.metier h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 10px}
+.metier-icone{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ruban)}.metier-icone svg{width:20px;height:20px}
+.compte-metier{margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--gris);background:var(--doux);border-radius:999px;padding:2px 10px}
+.prix-liste{list-style:none;margin:0;padding:0;background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--r-grand);overflow:hidden}
+.prix-liste li{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ligne)}.prix-liste li:last-child{border-bottom:0}
+.prix-nom{font-weight:600}
+.prix-rapide{margin:0}.prix-rapide .avec-suffixe{margin:0}.prix-rapide input{padding-inline-end:78px;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.prix-rapide.ok input{border-color:var(--vert);box-shadow:0 0 0 3px #16794a26}.prix-rapide.erreur input{border-color:var(--rouge)}
+.prix-etat{display:block;font-size:12px;min-height:0;color:var(--vert)}.prix-rapide.erreur .prix-etat{color:var(--rouge)}.prix-etat:empty{display:none}
+.prix-plus>summary{cursor:pointer;color:var(--bleu);font-size:14px;list-style:none;min-height:44px;display:flex;align-items:center}.prix-plus>summary::-webkit-details-marker{display:none}
+.prix-plus[open]{grid-column:1/-1}
+@media(max-width:640px){.etapes-metre{grid-template-columns:1fr}.calcul{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.calcul .signe:nth-of-type(2){display:none}.calcul .resultat{grid-column:1/-1;justify-content:space-between}.calcul .resultat::before{content:'Total';font-weight:600;opacity:.8}.prix-liste li{grid-template-columns:minmax(0,1fr) 150px}.prix-plus{grid-column:1/-1;margin-top:-8px}.prix-plus>summary{min-height:32px}}
+.couleurs{display:flex;flex-wrap:wrap;gap:8px}.couleurs button{display:flex;align-items:center;gap:8px;font-weight:500}.couleurs button span{width:22px;height:22px;border-radius:50%}.couleurs button[aria-checked=true]{border-color:var(--encre);box-shadow:0 0 0 2px var(--encre)}

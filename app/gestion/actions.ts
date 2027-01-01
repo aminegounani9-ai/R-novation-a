@@ -126,6 +126,16 @@ export async function enregistrerPrestation(_: Etat, f: FormData): Promise<Etat>
   return { ok: 'Enregistré' };
 }
 
+/** Changement rapide d'un prix depuis la liste « Vos prix ». */
+export async function changerPrix(id: string, prix: number): Promise<Etat> {
+  const { db } = await membre();
+  if (!Number.isFinite(prix) || prix < 0 || prix > 1e9) return { erreur: 'Prix invalide' };
+  const { error } = await db.from('prestations').update({ prix }).eq('id', id);
+  if (error) return journal(error);
+  revalidatePath('/gestion/prestations');
+  return { ok: 'Enregistré' };
+}
+
 export async function supprimerPrestation(id: string) {
   const { db } = await membre();
   lire(await db.from('prestations').delete().eq('id', id));

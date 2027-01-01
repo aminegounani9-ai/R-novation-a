@@ -4,17 +4,19 @@ import { useState, useTransition } from 'react';
 import { createBrowserClient } from '@supabase/ssr';
 import { enregistrerSite } from '@/app/gestion/actions';
 import type { Etat } from '@/app/actions';
-import { idYoutube, urlMedia, type Avis, type SiteContenu } from '@/lib/site-contenu';
+import Link from 'next/link';
+import { COULEURS, idYoutube, urlMedia, type Avis, type Couleur, type Question, type SiteContenu } from '@/lib/site-contenu';
 import { Icone } from './icones';
 
 const SECTIONS = { realisations: 'Nos réalisations', etapes: 'Les étapes', avis: 'Avis clients', questions: 'Questions fréquentes' } as const;
 
-export function EditeurSite({ depart, services, defauts }: { depart: SiteContenu; services: string[]; defauts: Record<'titre_fr' | 'sous_titre_fr' | 'titre_ar' | 'sous_titre_ar', string> }) {
+export function EditeurSite({ depart, services, defauts, questions }: { depart: SiteContenu; services: string[]; defauts: Record<'titre_fr' | 'sous_titre_fr' | 'titre_ar' | 'sous_titre_ar', string>; questions: Question[] }) {
   const [c, setC] = useState(depart);
   const [etat, setEtat] = useState<Etat>(null);
   const [envoi, setEnvoi] = useState('');
   const [attente, demarrer] = useTransition();
   const maj = (p: Partial<SiteContenu>) => { setC((x) => ({ ...x, ...p })); setEtat(null); };
+  const majQ = (i: number, p: Partial<Question>) => maj({ questions: c.questions.map((a, j) => (j === i ? { ...a, ...p } : a)) });
   const majAvis = (i: number, p: Partial<Avis>) => maj({ avis: c.avis.map((a, j) => (j === i ? { ...a, ...p } : a)) });
 
   async function envoyer(f: File, champ: 'video' | 'image') {
@@ -88,6 +90,37 @@ export function EditeurSite({ depart, services, defauts }: { depart: SiteContenu
           </fieldset>
         ))}
         {c.avis.length < 8 && <button type="button" onClick={() => maj({ avis: [...c.avis, { nom: '', ville: '', texte: '', note: 5 }] })}><Icone nom="ajout" />Ajouter un avis</button>}
+      </section>
+
+      <section className="carte-reglage">
+        <h2><Icone nom="site" />Couleur du site</h2>
+        <div className="couleurs" role="radiogroup" aria-label="Couleur principale">{(Object.keys(COULEURS) as Couleur[]).map((k) => <button type="button" role="radio" aria-checked={c.couleur === k} key={k} onClick={() => maj({ couleur: k })}><span style={{ background: COULEURS[k][1] }} />{COULEURS[k][0]}</button>)}</div>
+      </section>
+
+      <section className="carte-reglage">
+        <h2><Icone nom="telephone" />Zones et horaires</h2>
+        <p className="note">Le téléphone, le WhatsApp et la ville se règlent dans <Link href="/gestion/entreprise">Entreprise</Link>.</p>
+        <div className="grille">
+          <label className="large">Zones d&apos;intervention<input value={c.zones} placeholder="Alger, Blida, Boumerdès, Tipaza" onChange={(e) => maj({ zones: e.target.value })} /></label>
+          <label className="large">Horaires<input value={c.horaires} placeholder="Samedi au jeudi, 8 h à 18 h" onChange={(e) => maj({ horaires: e.target.value })} /></label>
+        </div>
+      </section>
+
+      <section className="carte-reglage">
+        <h2><Icone nom="demandes" />Questions fréquentes</h2>
+        <p className="note">{c.questions.length ? 'Vos questions remplacent celles proposées.' : 'Les questions proposées sont affichées. Modifiez-les pour écrire les vôtres.'}</p>
+        {c.questions.map((x, i) => (
+          <fieldset className="ligne-avis" key={i}>
+            <legend className="cache">Question {i + 1}</legend>
+            <label className="large">Question<input dir="auto" value={x.q} onChange={(e) => majQ(i, { q: e.target.value })} /></label>
+            <label className="large">Réponse<textarea rows={2} dir="auto" value={x.r} onChange={(e) => majQ(i, { r: e.target.value })} /></label>
+            <button type="button" className="danger" onClick={() => maj({ questions: c.questions.filter((_, j) => j !== i) })}>Retirer</button>
+          </fieldset>
+        ))}
+        <div className="rang">
+          {c.questions.length === 0 && <button type="button" onClick={() => maj({ questions: questions.map((x) => ({ ...x })) })}>Modifier les questions proposées</button>}
+          {c.questions.length < 10 && <button type="button" onClick={() => maj({ questions: [...c.questions, { q: '', r: '' }] })}><Icone nom="ajout" />Ajouter une question</button>}
+        </div>
       </section>
 
       <section className="carte-reglage">

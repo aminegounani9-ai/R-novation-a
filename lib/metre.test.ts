@@ -28,3 +28,15 @@ describe('métré', () => {
     expect(baseProposee('Plinthes', 'ml')).toBe('plinthes');
   });
 });
+
+import { metierDe, parMetier } from './metiers';
+describe('métiers', () => {
+  it('range chaque prestation dans son métier', () => {
+    expect(metierDe('Peinture satinée').id).toBe('peinture');
+    expect(metierDe('Emplacement climatiseur').id).toBe('climatisation');
+    expect(metierDe('Faux plafond BA13').id).toBe('platre');
+    expect(metierDe('Installation de WC').id).toBe('plomberie');
+    expect(metierDe('Nettoyage de fin de chantier').id).toBe('autre');
+    expect(parMetier([{ designation: 'Pose de spot LED' }, { designation: 'Enduit de lissage' }]).map((g) => g.metier.id)).toEqual(['peinture', 'electricite']);
+  });
+});
