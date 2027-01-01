@@ -20,7 +20,7 @@ export default async function TableauDeBord() {
   const chiffres = [[da(somme(docs.filter((d) => d.statut === 'envoye'))), 'en attente de réponse'], [String(relances.length), 'à relancer'], [da(reste), 'reste à encaisser'], [da(paiements.filter((p) => p.date.startsWith(mois)).reduce((s, p) => s + p.montant, 0)), 'encaissé ce mois-ci']];
   return (
     <>
-      <div className="titre"><h1>Accueil</h1><form action={nouveauDocument} className="rang"><button className="or" name="type" value="devis">Nouveau devis</button><button name="type" value="proforma">Nouvelle proforma</button></form></div>
+      <div className="titre"><h1>Accueil</h1><form action={nouveauDocument} className="rang"><button className="or" name="type" value="devis">Nouveau devis</button><button name="type" value="proforma">Nouvelle proforma</button><Link className="btn" href="/gestion/metres">Métré et plan</Link></form></div>
       {entreprise.nom === 'Votre entreprise' && <p className="avis">Votre nom et vos coordonnées manquent encore sur le site et les PDF. <Link href="/gestion/entreprise">Remplir mon entreprise</Link></p>}
       <dl className="chiffres">{chiffres.map(([a, b]) => <div key={b} className={b === 'reste à encaisser' ? 'fort' : undefined}><dt>{b}</dt><dd>{a}</dd></div>)}</dl>
       {relances.length > 0 && <><h2>À relancer</h2><ListeDocuments liste={relances} /></>}

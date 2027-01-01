@@ -23,6 +23,7 @@ const D = {
   carrelage: 'M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16',
   menuiserie: 'M6 21V3h12v18M3 21h18M14 12h.01',
   climatisation: 'M3 5h18v7H3zM6 9h12M8 15c0 1.5-1 2-1 3.5M12 15v4M16 15c0 1.5 1 2 1 3.5',
+  metre: 'M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',
   telephone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
   fleche: 'M9 6l6 6-6 6',
 } as const;
