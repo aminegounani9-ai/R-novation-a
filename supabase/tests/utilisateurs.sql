@@ -36,3 +36,12 @@ end $$;
 set test.uid = '00000000-0000-0000-0000-000000000004';
 do $$ begin assert (select count(*) from public.documents) > 0, 'ouvrier voit les documents'; end $$;
 reset role;
+
+-- Métrés : réservés aux membres.
+set role authenticated; set test.uid = '00000000-0000-0000-0000-000000000001';
+insert into public.metres (nom, pieces) values ('Appartement F3', '[{"nom":"Salon","longueur":5,"largeur":4,"hauteur":2.8}]');
+set test.uid = '00000000-0000-0000-0000-000000000002';
+do $$ begin assert (select count(*) from public.metres) = 0, 'intrus ne voit pas les métrés'; perform pg_temp.refuse($q$insert into public.metres (nom) values ('x')$q$); end $$;
+set role anon; set test.uid = '';
+do $$ begin perform pg_temp.refuse('select * from public.metres'); end $$;
+reset role;

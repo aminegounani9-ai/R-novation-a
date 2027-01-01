@@ -7,7 +7,8 @@ import { lireNombre } from '@/lib/calcul';
 import { ajouterJours, aujourdhui, slug } from '@/lib/format';
 import { lire, membre } from '@/lib/supabase';
 import { idYoutube, normaliser, type SiteContenu } from '@/lib/site-contenu';
-import { STATUTS, STATUTS_DEMANDE, type Demande, type Doc, type Ligne, type TypeDocument } from '@/lib/types';
+import { BASES, lignesDevis, type Base, type Mur, type Piece } from '@/lib/metre';
+import { STATUTS, STATUTS_DEMANDE, UNITES, type Demande, type Doc, type Ligne, type TypeDocument } from '@/lib/types';
 
 const texte = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 const ECHEC = "L'enregistrement a échoué. Vérifiez la connexion et réessayez.";
@@ -38,9 +39,9 @@ export async function enregistrerDocument(d: SaisieDocument, lignes: SaisieLigne
   return { ok: 'Enregistré' };
 }
 
-type Depart = { type: TypeDocument; client?: { id: string; nom: string; telephone: string; adresse: string; nif: string }; source?: Doc; lignes?: Ligne[]; prefill?: Partial<Doc> };
+type Depart = { type: TypeDocument; client?: { id: string; nom: string; telephone: string; adresse: string; nif: string }; source?: Doc; lignes?: Omit<Ligne, 'id' | 'position'>[]; prefill?: Partial<Doc>; apres?: (id: string) => PromiseLike<unknown> };
 
-async function creer({ type, client, source, lignes = [], prefill }: Depart) {
+async function creer({ type, client, source, lignes = [], prefill, apres }: Depart) {
   const { db, entreprise: e } = await membre();
   const date = aujourdhui();
   const d = {
@@ -51,6 +52,7 @@ async function creer({ type, client, source, lignes = [], prefill }: Depart) {
     remise: source?.remise ?? 0, tva_pct: source?.tva_pct ?? e.tva_pct, acompte_pct: source?.acompte_pct ?? e.acompte_pct, ...prefill,
   };
   const id = lire<string>(await db.rpc('enregistrer_document', { d, l: lignes }));
+  if (apres) await apres(id);
   revalidatePath('/gestion', 'layout');
   redirect(`/gestion/documents/${id}`);
 }
@@ -238,4 +240,59 @@ export async function enregistrerSite(contenu: SiteContenu): Promise<Etat> {
   if (!data?.length) return { erreur: 'Enregistrement refusé. Reconnectez-vous puis réessayez.' };
   revalidatePath('/', 'layout');
   return { ok: 'Site mis à jour' };
+}
+
+export type SaisieMetre = { nom: string; client_id: string | null; client_nom: string; adresse: string; pieces: Piece[]; ajustement_pct: number };
+
+const nombre = (v: unknown, max = 1000) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
+/** Nettoie les pièces reçues du navigateur avant de les garder. */
+function piecesPropres(liste: Piece[]): Piece[] {
+  return (Array.isArray(liste) ? liste : []).slice(0, 60).map((p) => ({
+    id: String(p.id ?? crypto.randomUUID()).slice(0, 40), nom: String(p.nom ?? '').slice(0, 80),
+    longueur: nombre(p.longueur, 100), largeur: nombre(p.largeur, 100), hauteur: nombre(p.hauteur, 20),
+    ouvertures: (Array.isArray(p.ouvertures) ? p.ouvertures : []).slice(0, 20).map((o) => ({ type: o.type === 'fenetre' ? 'fenetre' : 'porte', mur: ([0, 1, 2, 3].includes(Number(o.mur)) ? Number(o.mur) : 0) as Mur, largeur: nombre(o.largeur, 20), hauteur: nombre(o.hauteur, 10), position: nombre(o.position, 100) })),
+    travaux: (Array.isArray(p.travaux) ? p.travaux : []).slice(0, 40).map((t) => ({ designation: String(t.designation ?? '').slice(0, 200), unite: UNITES.includes(t.unite) ? t.unite : 'm²', base: (t.base in BASES ? t.base : 'unite') as Base, quantite: nombre(t.quantite, 100000), chute: nombre(t.chute, 100), prix: nombre(t.prix, 1e8), cout: t.cout === null || t.cout === undefined ? null : nombre(t.cout, 1e8) })),
+  }));
+}
+
+export async function nouveauMetre(f: FormData) {
+  const { db } = await membre();
+  const clientId = texte(f, 'client') || null;
+  const client = clientId ? lire<{ id: string; nom: string; adresse: string } | null>(await db.from('clients').select('id, nom, adresse').eq('id', clientId).maybeSingle()) : null;
+  const id = lire<{ id: string }>(await db.from('metres').insert({ nom: client ? `Appartement de ${client.nom}` : 'Nouveau métré', client_id: client?.id ?? null, client_nom: client?.nom ?? '', adresse: client?.adresse ?? '', pieces: [] }).select('id').single()).id;
+  redirect(`/gestion/metres/${id}`);
+}
+
+async function garderMetre(id: string, m: SaisieMetre) {
+  const { db } = await membre();
+  const ajustement = Math.max(-50, Math.min(200, Number(m.ajustement_pct) || 0));
+  return db.from('metres').update({ nom: String(m.nom).slice(0, 200), client_id: m.client_id || null, client_nom: String(m.client_nom).slice(0, 200), adresse: String(m.adresse).slice(0, 300), pieces: piecesPropres(m.pieces), ajustement_pct: ajustement, modifie_le: new Date().toISOString() }).eq('id', id).select('id');
+}
+
+export async function enregistrerMetre(id: string, m: SaisieMetre): Promise<Etat> {
+  const { data, error } = await garderMetre(id, m);
+  if (error) return journal(error);
+  if (!data?.length) return { erreur: 'Ce métré n’existe plus.' };
+  revalidatePath('/gestion/metres');
+  return { ok: 'Enregistré' };
+}
+
+export async function devisDepuisMetre(id: string, m: SaisieMetre): Promise<Etat> {
+  const { error } = await garderMetre(id, m);
+  if (error) return journal(error);
+  const lignes = lignesDevis(piecesPropres(m.pieces), Number(m.ajustement_pct) || 0);
+  if (!lignes.length) return { erreur: 'Ajoutez au moins un travail avec une quantité avant de créer le devis.' };
+  const { db } = await membre();
+  const client = m.client_id ? lire<Depart['client'] | null>(await db.from('clients').select('id, nom, telephone, adresse, nif').eq('id', m.client_id).maybeSingle()) ?? undefined : undefined;
+  const pieces = m.pieces.map((p) => p.nom).filter(Boolean).join(', ');
+  await creer({ type: 'devis', client: client ?? (m.client_nom ? { id: '', nom: m.client_nom, telephone: '', adresse: m.adresse, nif: '' } : undefined), lignes, prefill: { chantier: [m.nom, pieces].filter(Boolean).join(' : ').slice(0, 300), ...(client ? {} : { client_id: null }) } , apres: (docId) => db.from('metres').update({ document_id: docId }).eq('id', id) });
+  return null;
+}
+
+export async function supprimerMetre(id: string) {
+  const { db } = await membre();
+  const { error } = await db.from('metres').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+  revalidatePath('/gestion/metres');
+  redirect('/gestion/metres');
 }

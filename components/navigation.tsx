@@ -8,7 +8,7 @@ import { Icone, type NomIcone } from './icones';
 
 type Lien = [string, string, NomIcone];
 const PRINCIPAUX: Lien[] = [['', 'Accueil', 'accueil'], ['documents', 'Devis', 'devis'], ['demandes', 'Demandes', 'demandes'], ['clients', 'Clients', 'clients']];
-const AUTRES: Lien[] = [['site', 'Mon site', 'site'], ['prestations', 'Prix', 'prix'], ['realisations', 'Réalisations', 'realisations'], ['entreprise', 'Entreprise', 'entreprise']];
+const AUTRES: Lien[] = [['metres', 'Métrés et plans', 'metre'], ['site', 'Mon site', 'site'], ['prestations', 'Prix', 'prix'], ['realisations', 'Réalisations', 'realisations'], ['entreprise', 'Entreprise', 'entreprise']];
 
 export function Navigation({ nouvelles, admin, nom }: { nouvelles: number; admin: boolean; nom: string }) {
   const ici = usePathname().split('/')[2] ?? '';
